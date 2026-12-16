@@ -4,4 +4,4 @@ class Student(object):
         self.major = major
         self.age = age
         self.gpa = gpa
-        self.is_on_probation = is_on_probation
+        self.is_on_probation = is_on_probation 
