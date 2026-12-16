@@ -10,3 +10,6 @@ print(student2.name)
 print(student2.age)
 print(student2.is_on_probation)
 print(student2.gpa)
+
+print(student1.is_on_hornor_roll())
+print(student2.is_on_hornor_roll())

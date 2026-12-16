@@ -10,7 +10,6 @@ questions = [
     Questions(question_prompts[0], "a"),
     Questions(question_prompts[1], "a"),
     Questions(question_prompts[2], "b"),
-
 ]
 
 def run_test(questions):
