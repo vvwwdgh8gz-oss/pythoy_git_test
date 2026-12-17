@@ -12,5 +12,6 @@ Check with branch David.
 
 @ main branch to creating a new line.
 
+Test stash function.
 
 Add issue-101 -- Branch issue-101.
