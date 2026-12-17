@@ -8,4 +8,8 @@ Creating a new branch is quick.
 
 Check with branch David.
 
+<<<<<<< HEAD
 @ main branch to creating a new line.
+=======
+Creating a new branch is quick AND simple!
+>>>>>>> feature
