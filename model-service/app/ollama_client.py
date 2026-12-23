@@ -13,5 +13,5 @@ def generate(prompt: str, model: str = DEFAULT_MODEL, temperature: float | None 
     return resp.json()["response"]
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":          # 被当作模块导入到其他py模块中，下面的代码不会被执行
     print(generate("用两句话解释什么是 Kubernetes"))
