@@ -4,13 +4,13 @@ from pydantic import BaseModel, Field               # ② 导入数据模型工�
 
 from app.ollama_client import OLLAMA_URL, DEFAULT_MODEL, generate       # ③ 导入自己写的app.ollama_client模块
 
-app = FastAPI(title="Local Model Service -- wei", version="0.1")
+app = FastAPI(title="Local Model Service -- wei", version="0.1")        # ④ 创建"应用对象"，接口都挂它上面
 
 
 class ChatRequest(BaseModel):
     prompt: str = Field(..., min_length=1, description="发给模型的提示词")
     model: str = DEFAULT_MODEL
-    temperature: float | None = Field(default=None, ge=0, le=2)
+    temperature: float |int | None = Field(default=None, ge=0, le=2)
 
 
 class ChatResponse(BaseModel):
