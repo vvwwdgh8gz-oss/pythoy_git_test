@@ -1,8 +1,8 @@
-import httpx
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+import httpx        # ① 引入 HTTP 客户端库（Python 版的 curl）
+from fastapi import FastAPI, HTTPException          # ① 导入 FastAPI 的类和异常
+from pydantic import BaseModel, Field               # ② 导入数据模型工具
 
-from app.ollama_client import OLLAMA_URL, DEFAULT_MODEL, generate
+from app.ollama_client import OLLAMA_URL, DEFAULT_MODEL, generate       # ③ 导入自己写的app.ollama_client模块
 
 app = FastAPI(title="Local Model Service -- wei", version="0.1")
 
