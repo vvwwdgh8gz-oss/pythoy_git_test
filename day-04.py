@@ -68,22 +68,56 @@
 # id(funa)
 # id(funa())
 
-# 装饰器（原理就是将已有函数send的函数名重新定义为新函数outer的闭包，新函数outer的参数为已有函数send）
-def send():
-    print("send a message.")
 
-def send2():
-    print("转账...")
+# def outer(m):
+#     n = 100                      # 补上 n，inner 就能捕获它
+#     print("outer()函数中的赋值：", m)
+#     def inner():
+#         print("inner()函数中的赋值：", n)
+#         return m + n
+#     return inner
+#
+# ot = outer(3)
+# print("************")
+# print(ot)
+# print("************")
+# print(ot())
+# print("************")
+# outer(10)()
+# print("************")
+# print(outer(20)())
 
-def outer(fn):
-    def inner():
-        print("login")
-        fn()
-    return inner
-@outer
-def outer(fn):
-    print("hello")
-send()
+# # 装饰器（原理就是将已有函数send的函数名重新定义为新函数outer的闭包，新函数outer的参数为已有函数send）
+# def send():
+#     print("send a message.")
+# # send()
+# def send2():
+#     print("转账...")
+#
+# def outer(fn):
+#     def inner():
+#         print("login")
+#         fn()
+#     return inner
+# outer((send)())
+# print("************")
+# print(outer(send)())
+
+# def outer(fn):
+#     def inner():
+#         print("login")
+#         fn()
+#     return inner
+# @outer
+# def send():
+#     print("hello")
+# send()
+# print("************")
+# @outer
+# def send2():
+#     print("哈哈哈")
+# send2()
+
 # print(outer(send)())
 # print("***********")
 # print(outer(send))
@@ -92,3 +126,47 @@ send()
 # print("***********")
 # outer(send2)()
 # print("***********")
+
+# # 装饰器典型用法
+# def outer(fn):
+#     def inner(name):
+#         print(f"{name}是inner函数中的参数。")
+#         print("hello world")
+#         fn(name)
+#     return inner
+# @outer
+# def func(name):
+#     print("这是被装饰的函数！！！")
+# func("hello")
+
+# # 多个装饰器调用（离被装饰函数较近的装饰器先装饰，再在外层装饰较远的装饰器函数）
+# # 第一个装饰器
+# def decol1(fn):
+#     def inner():
+#         return "前面 +" + fn() + "+ 后面。"
+#     return inner
+# # 第二个装饰器
+# def decol2(fn):
+#     def inner():
+#         return "很好 +" + fn() + "+ 不错！"
+#     return inner
+# # 被装饰的函数
+# @decol1
+# @decol2
+# def test1():
+#     return "。。。认真学习python基础。。。"
+# print(test1())
+
+# 类、方法
+class WasherMachine:
+    height = 800
+    width = 600
+    def wash(self):         # 实例方法
+        print("方法是洗衣服。")
+wa = WasherMachine()        # 实例化对象
+wa.wash()
+print(wa)
+print(wa.height)
+wa2 = WasherMachine()
+print(wa2)
+print(wa2.width)
